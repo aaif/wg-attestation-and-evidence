@@ -46,6 +46,7 @@ say-so. It has to open on the on-chain record, and on no other.
 | `wrong-nonce-live.json` / `wrong-salt-live.json` | The correct receipt paired with a candidate settlement that belongs to a *different* payment by the same payer. The commitment must not open on it. |
 | `two-candidates-ambiguous-live.json` | Two on-chain candidates both look like plausible matches. The honest answer is AMBIGUOUS, not a silent pick. |
 | `no-candidates-not-measured.json` | No on-chain read was possible. The honest answer is NOT MEASURED, not a silent accept. |
+| `erc8004-step4-payee-check/invalid-payee-mismatch.json` | A record that states a payee differing from the one the referenced settlement actually paid. The real recipient, read from the settlement's own transfer log, decides; the record's own field does not. |
 
 The reject and ambiguous cases are the sharpest material for a dispute: they
 show that refusing to guess is itself part of what makes the record checkable
@@ -85,6 +86,8 @@ git clone https://github.com/holistis/agent-receipt-verify
 cd agent-receipt-verify && npm test
 npx -y agent-receipt-verify link-vectors
 npx -y agent-receipt-verify order-dedup
+node vectors/erc8004-step4-payee-check/verify-step4-payee.mjs vectors/erc8004-step4-payee-check/valid-payee-match.json
+node vectors/erc8004-step4-payee-check/verify-step4-payee.mjs vectors/erc8004-step4-payee-check/invalid-payee-mismatch.json
 
 git clone https://github.com/holistis/pq-receipt-vectors
 cd pq-receipt-vectors && node --test test/*.test.mjs
