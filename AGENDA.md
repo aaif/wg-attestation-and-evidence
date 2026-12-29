@@ -13,7 +13,7 @@ This file tracks proposed Attestation & Evidence Working Group presentations and
 
 | Topic | Owner | Desired outcome | Status |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| Whose clock sets the time of an on-chain anchor? ([#10](https://github.com/aaif/wg-attestation-and-evidence/issues/10)) | @giskard09 | Design feedback: does the example fit the "when" and "for how long" columns? | Proposed |
 
 ## Open discussion items
 
